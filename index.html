@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Beiruti:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lalezar&family=Marhey:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@700&display=swap">
 <style>
 :root{
   color-scheme:dark;
@@ -26,9 +26,14 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--base);color:var(--pearl);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--base);color:var(--pearl);font:300 16px/1.85 Alexandria,Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
-h2,h3{font-family:var(--kufi);font-weight:700;line-height:1.15}
+h2,h3{font-weight:600;line-height:1.3}
+/* every project is set in its own typeface: --f its name, --t its text */
+.f-laqta{--f:Marhey;--w:500;--z:1;--t:"Readex Pro";--tw:300;--tz:16.5px}
+.f-dahoom{--f:Lalezar;--w:400;--z:1.14;--t:"IBM Plex Sans Arabic";--tw:400;--tz:17px}
+.f-nabra{--f:Beiruti;--w:600;--z:1.16;--t:Beiruti;--tw:400;--tz:20px}
+.f-ping{--f:"Readex Pro";--w:700;--z:.9;--t:"Readex Pro";--tw:300;--tz:16.5px}
 ol,ul{list-style:none}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -46,33 +51,33 @@ nav a:hover{color:var(--gold)}
 h1{flex:1;display:flex;align-items:center;justify-content:space-between;font:700 clamp(40px,10vw,180px)/1.5 var(--kufi);min-height:46svh;user-select:none}
 h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
 .intro{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;padding-bottom:clamp(28px,5vh,56px)}
-.intro p{font-size:clamp(20px,2.2vw,30px);line-height:1.55;max-width:24em;text-wrap:balance}
+.intro p{font-size:clamp(18px,1.9vw,26px);line-height:1.7;max-width:24em;text-wrap:balance}
 .shapes{display:flex;gap:6px;border-bottom:1px solid #ffffff2e}
-.shapes button{position:relative;min-height:52px;padding:0 16px;border:0;background:none;color:var(--rose);font-family:inherit;font-size:18px;font-weight:500;cursor:pointer;transition:color .3s}
+.shapes button{position:relative;min-height:52px;padding:0 16px;border:0;background:none;color:var(--rose);font:var(--w) calc(20px*var(--z))/1.3 var(--f),Tahoma,sans-serif;cursor:pointer;transition:color .3s}
 .shapes button::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--c);transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .shapes button:hover,.shapes [aria-pressed=true]{color:var(--pearl)}
 .shapes [aria-pressed=true]::after{transform:none}
 
 /* ---- about ---- */
 .about{padding:clamp(64px,10vw,140px) var(--gut);background:var(--base);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);align-items:start}
-.about h2,.path h2{font-size:clamp(32px,4vw,52px);margin-bottom:.6em}
-.about p{font-size:clamp(18px,1.5vw,21px);max-width:34em}
+.about h2,.path h2{font-size:clamp(28px,3.3vw,44px);margin-bottom:.6em}
+.about p{font-size:clamp(16px,1.3vw,18.5px);max-width:34em}
 .about p+p{margin-top:1em}
 .facts{display:grid;gap:0}
 .facts div{padding:18px 0;border-bottom:1px solid #ffffff24;display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px}
 .facts div:first-child{padding-top:0}
 .facts dt{color:var(--rose)}
-.facts dd{font-weight:600}
+.facts dd{font-weight:500}
 
 /* ---- projects ---- */
-.project{position:relative;background:var(--bg);color:var(--fg);overflow:clip;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center;padding:clamp(120px,17vh,170px) 0 clamp(56px,9vh,96px);padding-inline-start:var(--gut);border-radius:36px 36px 0 0;margin-top:-36px}
+.project{font:var(--tw) var(--tz)/1.75 var(--t),Tahoma,sans-serif;position:relative;background:var(--bg);color:var(--fg);overflow:clip;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center;padding:clamp(120px,17vh,170px) 0 clamp(56px,9vh,96px);padding-inline-start:var(--gut);border-radius:36px 36px 0 0;margin-top:-36px}
 .project canvas{position:absolute;inset:0 0 auto;width:100%;height:120px}
-.project h3{font-size:clamp(56px,7.4vw,120px);line-height:1.1;margin-bottom:.12em}
-.project .what{font-size:clamp(20px,1.8vw,26px);line-height:1.5;font-weight:500;max-width:22em}
+.project h3{font:var(--w) calc(clamp(56px,7.4vw,118px)*var(--z))/1.25 var(--f),Tahoma,sans-serif;margin-bottom:.08em}
+.project .what{font-size:calc(var(--tz)*1.38);line-height:1.5;font-weight:500;max-width:22em}
 .project ul{margin:22px 0 26px;display:grid;gap:9px;max-width:34em}
 .project li{padding-inline-start:26px;position:relative}
 .project li::before{content:"";position:absolute;inset-inline-start:0;top:.82em;width:14px;height:3px;border-radius:2px;background:var(--mark)}
-.made{font-size:15px;opacity:.86;margin-bottom:26px}
+.made{font-size:.92em;opacity:.88;margin-bottom:26px}
 .links{display:flex;flex-wrap:wrap;gap:12px}
 .links a{display:inline-grid;place-items:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:600;border:2px solid var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .links a:hover{transform:translateY(-3px)}
@@ -80,7 +85,7 @@ h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
 .stage{perspective:1600px}
 .shot{position:relative;margin-inline-end:-3vw;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 40px 70px -24px #0009,0 0 0 1px #ffffff26}
-.shot img+img{position:absolute;width:52%;bottom:-9%;inset-inline-start:-7%;border-radius:12px}
+.shot img+img{position:absolute;width:52%;bottom:-9%;inset-inline-start:-1.5%;border-radius:12px}
 #laqta{--bg:#dba53b;--fg:#2a1503;--mark:#2a1503}
 #dahoom{--bg:#b3124b;--fg:#fff1ee;--mark:#ffc163}
 #nabra{--bg:#22313b;--fg:#e9eff2;--mark:#a9c3d1}
@@ -94,14 +99,14 @@ h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
 .path li{position:relative;z-index:1;display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:0 0 44px;padding-inline-start:48px}
 .path li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--base);border:4px solid var(--c)}
 .path time{color:var(--rose)}
-.path li b{font:700 30px/1.3 var(--kufi);display:block}
+.path li b{font:var(--w,600) calc(30px*var(--z,1))/1.4 var(--f,Alexandria),Tahoma,sans-serif;display:block}
 .path li:last-child{padding-bottom:0}
 
 /* ---- end ---- */
 footer{position:relative;background:var(--base-deep);padding:clamp(130px,16vw,200px) var(--gut) 40px;overflow:clip}
 footer canvas{position:absolute;inset:0 0 auto;width:100%;height:150px}
-footer h2{font-size:clamp(36px,5.4vw,84px);max-width:13em;text-wrap:balance}
-footer .go{display:inline-grid;place-items:center;margin:32px 0 clamp(56px,8vw,110px);min-height:60px;padding:0 32px;border-radius:16px;background:var(--gold);color:#2a1503;font-weight:600;font-size:19px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+footer h2{font-size:clamp(28px,4.2vw,62px);max-width:14em;text-wrap:balance}
+footer .go{display:inline-grid;place-items:center;margin:32px 0 clamp(56px,8vw,110px);min-height:60px;padding:0 32px;border-radius:16px;background:var(--gold);color:#2a1503;font-weight:500;font-size:18px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 footer .go:hover{transform:translateY(-3px)}
 footer small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px;color:var(--rose);border-top:1px solid #ffffff24;padding-top:20px}
 
@@ -176,10 +181,10 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   <div class="intro">
     <p>أبرمج ألعاب وأدوات تنحلّ فيها مشكلة أعرفها بنفسي، من أول فكرة لين تصير برنامج يتحمّل ويتحدّث لحاله.</p>
     <div class="shapes" role="group" aria-label="شكل الخيط حسب المشروع">
-      <button id="s-laqta" data-k="laqta" style="--c:#e2ae4a" aria-pressed="true">لقطة</button>
-      <button id="s-dahoom" data-k="dahoom" style="--c:#ff4f86" aria-pressed="false">دحوم</button>
-      <button id="s-nabra" data-k="nabra" style="--c:#a9c3d1" aria-pressed="false">نبرة</button>
-      <button id="s-ping" data-k="ping" style="--c:#b095ff" aria-pressed="false"><bdi>2X Ping</bdi></button>
+      <button class="f-laqta" id="s-laqta" data-k="laqta" style="--c:#e2ae4a" aria-pressed="true">لقطة</button>
+      <button class="f-dahoom" id="s-dahoom" data-k="dahoom" style="--c:#ff4f86" aria-pressed="false">دحوم</button>
+      <button class="f-nabra" id="s-nabra" data-k="nabra" style="--c:#a9c3d1" aria-pressed="false">نبرة</button>
+      <button class="f-ping" id="s-ping" data-k="ping" style="--c:#b095ff" aria-pressed="false"><bdi>2X Ping</bdi></button>
     </div>
   </div>
 </header>
@@ -200,7 +205,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   </dl>
 </section>
 
-<article class="project" id="laqta">
+<article class="project f-laqta" id="laqta">
   <canvas data-k="laqta" aria-hidden="true"></canvas>
   <div>
     <h3>لقطة</h3>
@@ -220,7 +225,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   </div></div>
 </article>
 
-<article class="project" id="dahoom">
+<article class="project f-dahoom" id="dahoom">
   <canvas data-k="dahoom" aria-hidden="true"></canvas>
   <div>
     <h3>دحوم</h3>
@@ -236,7 +241,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   <div class="stage"><div class="shot"><img src="img/dahoom.webp" width="1440" height="900" alt="شاشة البداية في دحوم مع بطاقات اللعب"></div></div>
 </article>
 
-<article class="project" id="nabra">
+<article class="project f-nabra" id="nabra">
   <canvas data-k="nabra" aria-hidden="true"></canvas>
   <div>
     <h3>نبرة</h3>
@@ -252,7 +257,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   <div class="stage"><div class="shot"><img src="img/nabra.webp" width="1500" height="919" alt="نافذة نبرة: قوة العزل ومستوى المايك وتقريب الصوت"></div></div>
 </article>
 
-<article class="project" id="ping">
+<article class="project f-ping" id="ping">
   <canvas data-k="ping" aria-hidden="true"></canvas>
   <div>
     <h3><bdi>2X Ping</bdi></h3>
@@ -272,10 +277,10 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   <h2>المسيرة</h2>
   <ol>
     <li style="--c:#f3edea"><time datetime="2025-09">سبتمبر ٢٠٢٥</time><div><b>البداية</b>فتحت حسابي في قيتهب وبديت أتعلم تطوير الويب.</div></li>
-    <li style="--c:#b095ff"><time datetime="2026-10-10">١٠ أكتوبر ٢٠٢٦</time><div><b><bdi>2X Ping</bdi></b>أول برنامج ويندوز أنشره.</div></li>
-    <li style="--c:#ff4f86"><time datetime="2026-10-16">١٦ أكتوبر ٢٠٢٦</time><div><b>دحوم</b>ألعاب جماعية من المتصفح، والجوال يد تحكم.</div></li>
-    <li style="--c:#e2ae4a"><time datetime="2026-11-25">٢٥ نوفمبر ٢٠٢٦</time><div><b>لقطة</b>أول إصدار، ووصل للإصدار <bdi>0.32</bdi> قبل نهاية ديسمبر.</div></li>
-    <li style="--c:#a9c3d1"><time datetime="2026-12-03">٣ ديسمبر ٢٠٢٦</time><div><b>نبرة</b>أول نسخة تجريبية.</div></li>
+    <li class="f-ping" style="--c:#b095ff"><time datetime="2026-10-10">١٠ أكتوبر ٢٠٢٦</time><div><b><bdi>2X Ping</bdi></b>أول برنامج ويندوز أنشره.</div></li>
+    <li class="f-dahoom" style="--c:#ff4f86"><time datetime="2026-10-16">١٦ أكتوبر ٢٠٢٦</time><div><b>دحوم</b>ألعاب جماعية من المتصفح، والجوال يد تحكم.</div></li>
+    <li class="f-laqta" style="--c:#e2ae4a"><time datetime="2026-11-25">٢٥ نوفمبر ٢٠٢٦</time><div><b>لقطة</b>أول إصدار، ووصل للإصدار <bdi>0.32</bdi> قبل نهاية ديسمبر.</div></li>
+    <li class="f-nabra" style="--c:#a9c3d1"><time datetime="2026-12-03">٣ ديسمبر ٢٠٢٦</time><div><b>نبرة</b>أول نسخة تجريبية.</div></li>
   </ol>
 </section>
 </main>
