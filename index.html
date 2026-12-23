@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عبدالرحمن</title>
+<meta name="claude:search" content="Arabic personal portfolio and CV page. The name عبدالرحمن is written with a long kashida that moves like a live wave and changes shape for each project. Shows four projects with screenshots and links (لقطة, دحوم, نبرة, 2X Ping), a short bio, the tools used, and a timeline. Threads, buttons and screenshots react to the mouse. Calm dark plum-grey with gold, ruby, steel and amethyst sections.">
+<meta name="description" content="عبدالرحمن، طالب في جامعة الملك عبدالعزيز، يبرمج ألعاب وأدوات. مشاريعه: لقطة، دحوم، نبرة، 2X Ping.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://ldo2x.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="عبدالرحمن">
+<meta property="og:description" content="أبرمج ألعاب وأدوات: لقطة، دحوم، نبرة، 2X Ping.">
+<meta property="og:url" content="https://ldo2x.github.io/">
+<meta property="og:image" content="https://ldo2x.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --base:#211d26;--base-deep:#17141b;--pearl:#f3edea;--rose:#b9aebb;--gold:#e2ae4a;
+  --kufi:"Reem Kufi","Noto Kufi Arabic",Tahoma,sans-serif;
+  --gut:max(5vw,18px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--base);color:var(--pearl);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+h2,h3{font-family:var(--kufi);font-weight:700;line-height:1.15}
+ol,ul{list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
+canvas{pointer-events:none}
+
+/* ---- first screen ---- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 var(--gut);background:radial-gradient(90% 70% at 50% 48%,#332d3a 0,var(--base) 72%);overflow:clip}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+nav b{font-size:19px;font-weight:600}
+nav div{display:flex;gap:clamp(4px,2vw,26px)}
+nav a{display:grid;place-items:center;min-height:44px;padding-inline:8px;text-decoration:none}
+nav a:hover{color:var(--gold)}
+h1{flex:1;display:flex;align-items:center;justify-content:space-between;font:700 clamp(40px,10vw,180px)/1.5 var(--kufi);min-height:46svh;user-select:none}
+h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
+.intro{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;padding-bottom:clamp(28px,5vh,56px)}
+.intro p{font-size:clamp(20px,2.2vw,30px);line-height:1.55;max-width:24em;text-wrap:balance}
+.shapes{display:flex;gap:6px;border-bottom:1px solid #ffffff2e}
+.shapes button{position:relative;min-height:52px;padding:0 16px;border:0;background:none;color:var(--rose);font-family:inherit;font-size:18px;font-weight:500;cursor:pointer;transition:color .3s}
+.shapes button::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--c);transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shapes button:hover,.shapes [aria-pressed=true]{color:var(--pearl)}
+.shapes [aria-pressed=true]::after{transform:none}
+
+/* ---- about ---- */
+.about{padding:clamp(64px,10vw,140px) var(--gut);background:var(--base);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);align-items:start}
+.about h2,.path h2{font-size:clamp(32px,4vw,52px);margin-bottom:.6em}
+.about p{font-size:clamp(18px,1.5vw,21px);max-width:34em}
+.about p+p{margin-top:1em}
+.facts{display:grid;gap:0}
+.facts div{padding:18px 0;border-bottom:1px solid #ffffff24;display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px}
+.facts div:first-child{padding-top:0}
+.facts dt{color:var(--rose)}
+.facts dd{font-weight:600}
+
+/* ---- projects ---- */
+.project{position:relative;background:var(--bg);color:var(--fg);overflow:clip;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center;padding:clamp(120px,17vh,170px) 0 clamp(56px,9vh,96px);padding-inline-start:var(--gut);border-radius:36px 36px 0 0;margin-top:-36px}
+.project canvas{position:absolute;inset:0 0 auto;width:100%;height:120px}
+.project h3{font-size:clamp(56px,7.4vw,120px);line-height:1.1;margin-bottom:.12em}
+.project .what{font-size:clamp(20px,1.8vw,26px);line-height:1.5;font-weight:500;max-width:22em}
+.project ul{margin:22px 0 26px;display:grid;gap:9px;max-width:34em}
+.project li{padding-inline-start:26px;position:relative}
+.project li::before{content:"";position:absolute;inset-inline-start:0;top:.82em;width:14px;height:3px;border-radius:2px;background:var(--mark)}
+.made{font-size:15px;opacity:.86;margin-bottom:26px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-grid;place-items:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:600;border:2px solid var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.links a:hover{transform:translateY(-3px)}
+.links a:first-child{background:var(--fg);color:var(--bg)}
+.stage{perspective:1600px}
+.shot{position:relative;margin-inline-end:-3vw;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 40px 70px -24px #0009,0 0 0 1px #ffffff26}
+.shot img+img{position:absolute;width:52%;bottom:-9%;inset-inline-start:-7%;border-radius:12px}
+#laqta{--bg:#dba53b;--fg:#2a1503;--mark:#2a1503}
+#dahoom{--bg:#b3124b;--fg:#fff1ee;--mark:#ffc163}
+#nabra{--bg:#22313b;--fg:#e9eff2;--mark:#a9c3d1}
+#ping{--bg:#452a86;--fg:#f5efff;--mark:#ff8bd0}
+
+/* ---- timeline ---- */
+.path{position:relative;z-index:1;background:var(--base);border-radius:36px 36px 0 0;margin-top:-36px;padding:clamp(72px,10vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(36px,6vw,96px)}
+.path ol{position:relative;display:grid;gap:0}
+.path ol::before,.path ol::after{content:"";position:absolute;inset-inline-start:7px;top:14px;bottom:0;width:4px;border-radius:2px;background:#ffffff1f}
+.path ol::after{background:linear-gradient(#f3edea,#b095ff 25%,#ff4f86 50%,#e2ae4a 75%,#a9c3d1);transform-origin:top}
+.path li{position:relative;z-index:1;display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:0 0 44px;padding-inline-start:48px}
+.path li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--base);border:4px solid var(--c)}
+.path time{color:var(--rose)}
+.path li b{font:700 30px/1.3 var(--kufi);display:block}
+.path li:last-child{padding-bottom:0}
+
+/* ---- end ---- */
+footer{position:relative;background:var(--base-deep);padding:clamp(130px,16vw,200px) var(--gut) 40px;overflow:clip}
+footer canvas{position:absolute;inset:0 0 auto;width:100%;height:150px}
+footer h2{font-size:clamp(36px,5.4vw,84px);max-width:13em;text-wrap:balance}
+footer .go{display:inline-grid;place-items:center;margin:32px 0 clamp(56px,8vw,110px);min-height:60px;padding:0 32px;border-radius:16px;background:var(--gold);color:#2a1503;font-weight:600;font-size:19px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+footer .go:hover{transform:translateY(-3px)}
+footer small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px;color:var(--rose);border-top:1px solid #ffffff24;padding-top:20px}
+
+/* ---- what the pointer touches ---- */
+.glow{position:fixed;z-index:3;left:-380px;top:-380px;width:760px;height:760px;pointer-events:none;opacity:0;background:var(--gold);transition:opacity .6s,background-color .7s;-webkit-mask:radial-gradient(closest-side,#000,#0000);mask:radial-gradient(closest-side,#000,#0000);will-change:transform}
+.pull{transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.links a,footer .go{position:relative;overflow:hidden}
+.links a::after,footer .go::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(90px at var(--mx,50%) var(--my,50%),#ffffff70,#fff0)}
+#laqta .links a:last-child::after{background:radial-gradient(90px at var(--mx,50%) var(--my,50%),#2a150340,#2a150300)}
+.shot::after{content:"";position:absolute;inset:0;border-radius:18px;opacity:0;transition:opacity .4s;background:radial-gradient(420px at var(--mx,50%) var(--my,50%),#ffffff38,#fff0);pointer-events:none}
+.shot img+img{transition:translate .5s cubic-bezier(.2,.8,.2,1);translate:var(--dx,0) var(--dy,0)}
+.project li{transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.project li::before{transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.facts div{background:linear-gradient(var(--gold),var(--gold)) 100% 100%/0 2px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+.facts dt,.facts dd{transition:translate .35s cubic-bezier(.2,.8,.2,1),color .3s}
+.path li{transition:opacity .3s}
+.path li::before{transition:background-color .3s,box-shadow .3s}
+.path li b{transition:color .3s,translate .35s cubic-bezier(.2,.8,.2,1)}
+nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repeat;transition:background-size .4s cubic-bezier(.2,.8,.2,1),color .3s,translate .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .links a:hover::after,footer .go:hover::after,.stage:hover .shot::after{opacity:1}
+  .project li:hover{padding-inline-start:42px}
+  .project li:hover::before{width:30px}
+  .facts div:hover{background-size:100% 2px}
+  .facts div:hover dt{color:var(--gold)}
+  .facts div:hover dd{translate:-8px 0}
+  .path ol:hover li:not(:hover){opacity:.45}
+  .path li:hover::before{background:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 28%,transparent)}
+  .path li:hover b{color:var(--c);translate:-8px 0}
+  nav a:hover{background-size:100% 2px}
+}
+
+/* panels slide over each other when there is room for a whole one */
+@media(min-width:1000px) and (min-height:720px){
+  .project{position:sticky;top:0;min-height:calc(100svh + 36px)}
+}
+@media(max-width:860px){
+  .intro,.about,.project,.path{grid-template-columns:minmax(0,1fr)}
+  .project{padding-inline:var(--gut);padding-top:120px;padding-bottom:88px}
+  .stage{order:-1}
+  .shot{margin:0}
+  .shapes{justify-content:space-between}
+  .shapes button{padding:0 8px}
+  h1{min-height:44svh;font-size:12.4vw}
+}
+@media(max-width:560px){
+  nav b{display:none}
+  nav div{width:100%;justify-content:space-between}
+  .path li{grid-template-columns:minmax(0,1fr);padding-inline-start:40px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .stage{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes rise{from{transform:translateY(90px) rotate(-2.5deg) scale(.94)}}
+    .path ol::after{animation:grow linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+    @keyframes grow{from{transform:scaleY(0)}}
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.glow{display:none}}
+</style>
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+<header class="hero" id="top">
+  <canvas id="name-thread" aria-hidden="true"></canvas>
+  <nav aria-label="أقسام الصفحة">
+    <b>عبدالرحمن</b>
+    <div><a href="#about">نبذة</a><a href="#laqta">المشاريع</a><a href="#path">المسيرة</a><a href="#contact">تواصل</a></div>
+  </nav>
+  <h1 aria-label="عبدالرحمن"><span aria-hidden="true">عبدالرحمـ</span><span aria-hidden="true">ـن</span></h1>
+  <div class="intro">
+    <p>أبرمج ألعاب وأدوات تنحلّ فيها مشكلة أعرفها بنفسي، من أول فكرة لين تصير برنامج يتحمّل ويتحدّث لحاله.</p>
+    <div class="shapes" role="group" aria-label="شكل الخيط حسب المشروع">
+      <button id="s-laqta" data-k="laqta" style="--c:#e2ae4a" aria-pressed="true">لقطة</button>
+      <button id="s-dahoom" data-k="dahoom" style="--c:#ff4f86" aria-pressed="false">دحوم</button>
+      <button id="s-nabra" data-k="nabra" style="--c:#a9c3d1" aria-pressed="false">نبرة</button>
+      <button id="s-ping" data-k="ping" style="--c:#b095ff" aria-pressed="false"><bdi>2X Ping</bdi></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="about" id="about">
+  <div>
+    <h2>نبذة عني</h2>
+    <p>أنا عبدالرحمن، طالب في جامعة الملك عبدالعزيز. أغلب شغلي برامج ويندوز للاعبين وألعاب جماعية عربية تنلعب من المتصفح.</p>
+    <p>أمسك المشروع كامل: الفكرة والتصميم والكود وصفحة التعريف والإصدارات. وأكتب الواجهة بالعربي من البداية، مو ترجمة تنضاف بعدين.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>الدراسة</dt><dd>جامعة الملك عبدالعزيز</dd></div>
+    <div><dt>المكان</dt><dd>السعودية</dd></div>
+    <div><dt>برامج ويندوز</dt><dd><bdi>Rust</bdi> و<bdi>Tauri</bdi> و<bdi>C#</bdi></dd></div>
+    <div><dt>الويب</dt><dd><bdi>JavaScript</bdi> و<bdi>HTML</bdi> و<bdi>CSS</bdi>، و<bdi>WebRTC</bdi> للّعب بين الأجهزة</dd></div>
+    <div><dt>قواعد البيانات</dt><dd>PostgreSQL</dd></div>
+  </dl>
+</section>
+
+<article class="project" id="laqta">
+  <canvas data-k="laqta" aria-hidden="true"></canvas>
+  <div>
+    <h3>لقطة</h3>
+    <p class="what">مسجّل لقطات الألعاب لويندوز. صار شي يستاهل؟ زر واحد يحفظ آخر الدقائق.</p>
+    <ul>
+      <li>المايك وديسكورد وصوت اللعبة، كل واحد في مسار لحاله</li>
+      <li>أمر صوتي يحفظ اللقطة، والاستماع على جهازك بس</li>
+      <li>قص وترتيب ومشاركة لديسكورد من نفس البرنامج</li>
+      <li>٤٧ إصدار بين ٢٥ نوفمبر و٢١ ديسمبر ٢٠٢٦</li>
+    </ul>
+    <p class="made">مبني بـ Rust وTauri. مجاني وبدون إعلانات.</p>
+    <div class="links"><a href="https://ldo2x.github.io/laqta/">افتح موقع لقطة</a><a href="https://github.com/ldo2x/laqta">قيتهب</a></div>
+  </div>
+  <div class="stage"><div class="shot">
+    <img src="img/laqta.webp" width="1500" height="938" alt="الشاشة الرئيسية في لقطة: آخر لقطة محفوظة وتحتها شريط اللقطات">
+    <img src="img/laqta-edit.webp" width="1500" height="938" alt="شاشة القص في لقطة، وكل صوت في مسار">
+  </div></div>
+</article>
+
+<article class="project" id="dahoom">
+  <canvas data-k="dahoom" aria-hidden="true"></canvas>
+  <div>
+    <h3>دحوم</h3>
+    <p class="what">ألعاب الجمعة والسوالف. الشاشة على التلفزيون، والتحكم بيد كل واحد من جواله.</p>
+    <ul>
+      <li>خمس ألعاب: ألف نقطة، خلية الحروف، هوامير، ما أصدقك، ارسم وخمّن</li>
+      <li>صوّر الكود بجوالك وتدخل على طول، بدون تحميل</li>
+      <li>الجوالات تتصل بالشاشة مباشرة، بدون سيرفر خاص</li>
+    </ul>
+    <p class="made">مبني بـ JavaScript وWebRTC. يشتغل من المتصفح.</p>
+    <div class="links"><a href="https://ldo2x.github.io/dahoom/">العب دحوم</a><a href="https://github.com/ldo2x/dahoom">قيتهب</a></div>
+  </div>
+  <div class="stage"><div class="shot"><img src="img/dahoom.webp" width="1440" height="900" alt="شاشة البداية في دحوم مع بطاقات اللعب"></div></div>
+</article>
+
+<article class="project" id="nabra">
+  <canvas data-k="nabra" aria-hidden="true"></canvas>
+  <div>
+    <h3>نبرة</h3>
+    <p class="what">يحسّن صوت مايكك وهو شغّال: يشيل الضجة وصوت الكيبورد ويوضّح كلامك.</p>
+    <ul>
+      <li>يطلع لك مايك اسمه «نبرة» تختاره في ديسكورد وغيره</li>
+      <li>قوالب جاهزة للصوت، منها طبيعي وبودكاست وفخم</li>
+      <li>المعالجة على جهازك، وصوتك ما ينرسل لأي مكان</li>
+    </ul>
+    <p class="made">برنامج ويندوز، نسخة تجريبية.</p>
+    <div class="links"><a href="https://ldo2x.github.io/nabra/">افتح موقع نبرة</a><a href="https://github.com/ldo2x/nabra">قيتهب</a></div>
+  </div>
+  <div class="stage"><div class="shot"><img src="img/nabra.webp" width="1500" height="919" alt="نافذة نبرة: قوة العزل ومستوى المايك وتقريب الصوت"></div></div>
+</article>
+
+<article class="project" id="ping">
+  <canvas data-k="ping" aria-hidden="true"></canvas>
+  <div>
+    <h3><bdi>2X Ping</bdi></h3>
+    <p class="what">يقيس بنقك في ديدلوك لكل المناطق، ويثبّت البحث على المنطقة اللي تختارها.</p>
+    <ul>
+      <li>بنق كل منطقة في ثانيتين ثلاث، مع وقت الانتظار وعدد اللاعبين</li>
+      <li>يقول لك كم بيصير بنقك قبل ما تثبّت</li>
+      <li>وإنت داخل المباراة، يوضّح لك على أي منطقة تلعب</li>
+    </ul>
+    <p class="made">مبني بـ <bdi>C#</bdi>. مفتوح المصدر، نسخة تجريبية بالعربي والإنجليزي.</p>
+    <div class="links"><a href="https://ldo2x.github.io/2XPing/ar/">افتح موقع البرنامج</a><a href="https://github.com/ldo2x/2XPing">قيتهب</a></div>
+  </div>
+  <div class="stage"><div class="shot"><img src="img/2xping.webp" width="1240" height="760" alt="شاشة 2X Ping: اختيار المنطقة مع بنق كل وحدة"></div></div>
+</article>
+
+<section class="path" id="path">
+  <h2>المسيرة</h2>
+  <ol>
+    <li style="--c:#f3edea"><time datetime="2025-09">سبتمبر ٢٠٢٥</time><div><b>البداية</b>فتحت حسابي في قيتهب وبديت أتعلم تطوير الويب.</div></li>
+    <li style="--c:#b095ff"><time datetime="2026-10-10">١٠ أكتوبر ٢٠٢٦</time><div><b><bdi>2X Ping</bdi></b>أول برنامج ويندوز أنشره.</div></li>
+    <li style="--c:#ff4f86"><time datetime="2026-10-16">١٦ أكتوبر ٢٠٢٦</time><div><b>دحوم</b>ألعاب جماعية من المتصفح، والجوال يد تحكم.</div></li>
+    <li style="--c:#e2ae4a"><time datetime="2026-11-25">٢٥ نوفمبر ٢٠٢٦</time><div><b>لقطة</b>أول إصدار، ووصل للإصدار <bdi>0.32</bdi> قبل نهاية ديسمبر.</div></li>
+    <li style="--c:#a9c3d1"><time datetime="2026-12-03">٣ ديسمبر ٢٠٢٦</time><div><b>نبرة</b>أول نسخة تجريبية.</div></li>
+  </ol>
+</section>
+</main>
+
+<footer id="contact">
+  <canvas data-k="all" aria-hidden="true"></canvas>
+  <h2>عندك فكرة أو ملاحظة على مشروع؟ كلمني.</h2>
+  <a class="go" href="https://github.com/ldo2x">حسابي في قيتهب</a>
+  <small><span>عبدالرحمن، السعودية</span><bdi>github.com/ldo2x</bdi></small>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEYS=['laqta','dahoom','nabra','ping'];
+const RGB={laqta:[226,174,74],dahoom:[255,79,134],nabra:[169,195,209],ping:[176,149,255]};
+const TAU=Math.PI*2, tri=v=>1-4*Math.abs((((v%1)+1)%1)-.5);
+
+/* each project's own signal; x runs 0..1 along the thread, n = how many waves fit */
+const SHAPE={
+  // a moment passes by and is caught
+  laqta:(x,t,n)=>{const c=((t*.16)%1.5)-.25,d=(x-c)/.15;return Math.exp(-d*d)*Math.cos((x-c)*TAU*n*1.1)*1.15},
+  // sadu weaving
+  dahoom:(x,t,n)=>tri(x*n*1.25-t*.22)*(.62+.2*Math.sin(t*.9+x*5)),
+  // a voice speaking
+  nabra:(x,t,n)=>(.55+.45*Math.sin(x*7-t*1.9))*(.62*Math.sin(x*TAU*n-t*3.4)+.38*Math.sin(x*TAU*n*1.7+t*2.3)),
+  // evenly spaced pings going out from the middle
+  ping:(x,t,n)=>{const v=Math.cos((Math.abs(x-.5)*n*1.5-t*.75)*Math.PI);return Math.pow(v*v,5)*1.05-.12}
+};
+const sum=(w,x,t,n)=>{let y=0;for(const k of KEYS)if(w[k]>.004)y+=w[k]*SHAPE[k](x,t,n);return y};
+
+function fit(c){
+  const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);
+  g.lineJoin='round';return [g,r.width,r.height];
+}
+
+/* ---- the name ---- */
+const hero=$('#name-thread'),h1=$('h1'),[ra,no]=$$('h1 span');
+const w={laqta:1,dahoom:0,nabra:0,ping:0};
+let pick='laqta',box=null,born=performance.now(),pluck={x:.5,a:0,at:0};
+
+function measure(){
+  ra.style.transform=no.style.transform='';
+  const o=hero.getBoundingClientRect(),a=ra.getBoundingClientRect(),b=no.getBoundingClientRect(),cs=getComputedStyle(h1);
+  const g=hero.getContext('2d');g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const m=g.measureText('ـ'),f=m.fontBoundingBoxAscent,q=m.fontBoundingBoxDescent;
+  const base=(a.top+a.bottom)/2-o.top+(f-q)/2;       // baseline inside the line box
+  const up=m.actualBoundingBoxAscent,dn=m.actualBoundingBoxDescent;
+  box={L:b.right-o.left,R:a.left-o.left,y:base-(up-dn)/2,th:up+dn,size:parseFloat(cs.fontSize)};
+}
+
+function drawName(now){
+  if(!box)return;
+  const t=still?2.4:now/1000,e=still?1:1-Math.pow(1-Math.min(1,(now-born)/1900),4);
+  const gap=box.R-box.L,off=(1-e)*(gap/2-2);
+  ra.style.transform=`translateX(${-off}px)`;no.style.transform=`translateX(${off}px)`;
+  const [g,,H]=fit(hero),L=box.L+off-2,R=box.R-off+2,W=R-L;
+  if(W<3)return;
+  for(const k of KEYS)w[k]+=((k===pick?1:0)-w[k])*(still?1:.05);
+  const c=[0,1,2].map(i=>Math.round(KEYS.reduce((s,k)=>s+w[k]*RGB[k][i],0)));
+  const n=Math.max(1.6,Math.min(4.2,W/(box.size*.95))),amp=Math.min(box.size*.62,H*.22)*Math.min(1,W/(box.size*1.1))*e;
+  const age=(now-pluck.at)/1000,pa=still?0:pluck.a*Math.exp(-age*2.6)*Math.cos(age*17);
+  const o=hero.getBoundingClientRect(),mx=(mouse.x-o.left-L)/W,my=box.y-(mouse.y-o.top);
+  const near=!still&&mouse.on&&mx>-.05&&mx<1.05&&Math.abs(my)<box.size*2;
+  lean.a+=((near?1:0)-lean.a)*.09;
+  if(near){lean.x+=(mx-lean.x)*.16;lean.y+=(Math.max(-box.size,Math.min(box.size,my))-lean.y)*.16}
+  const line=(lag,scale,width,style)=>{
+    g.beginPath();
+    for(let i=0,N=Math.ceil(W/4);i<=N;i++){
+      const x=i/N,s=Math.sin(Math.PI*x),env=s*s*(1.6-.6*s),d=(x-pluck.x)/.16,q=(x-lean.x)/.13,h=lean.a*Math.exp(-q*q);
+      const y=(sum(w,x,t-lag,n)*amp*scale*(1-h*.75)+lean.y*h*(1-lag*.5)+pa*box.size*.5*Math.exp(-d*d))*env;
+      i?g.lineTo(L+x*W,box.y-y):g.moveTo(L+x*W,box.y-y);
+    }
+    g.lineWidth=width;g.strokeStyle=style;g.stroke();
+  };
+  // silk behind, then the kashida itself
+  for(let i=9;i>0;i--)line(i*.085,1+i*.13,1.2,`rgba(${c},${.5-i*.045})`);
+  const gr=g.createLinearGradient(L,0,R,0);
+  gr.addColorStop(0,'#f3edea');gr.addColorStop(.2,`rgb(${c})`);gr.addColorStop(.8,`rgb(${c})`);gr.addColorStop(1,'#f3edea');
+  line(0,1,box.th,gr);
+}
+
+/* where the mouse is, and how strongly the name's thread leans to it */
+const mouse={x:-1e4,y:-1e4,on:false},lean={x:.5,y:0,a:0};
+const buttons=$$('.shapes button');
+let touched=0;
+function choose(k,byHand){
+  pick=k;if(byHand)touched=performance.now();
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  if(still)drawName(performance.now());
+}
+// pointing at a name shows its shape; pressing the one already shown opens its section
+buttons.forEach(b=>{b.onclick=()=>b.dataset.k===pick?$('#'+b.dataset.k).scrollIntoView():choose(b.dataset.k,true);b.onpointerenter=e=>e.pointerType==='mouse'&&choose(b.dataset.k,true)});
+if(!still)setInterval(()=>{if(performance.now()-touched>9000)choose(KEYS[(KEYS.indexOf(pick)+1)%4])},4600);
+
+/* run the pointer across the thread and it is plucked like a string */
+let last=null;
+$('.hero').addEventListener('pointermove',e=>{
+  if(!box)return;
+  const o=hero.getBoundingClientRect(),x=e.clientX-o.left,s=Math.sign(e.clientY-o.top-box.y);
+  if(last&&s&&s!==last&&x>box.L&&x<box.R)pluck={x:(x-box.L)/(box.R-box.L),a:-s,at:performance.now()};
+  if(s)last=s;
+});
+
+/* ---- the same thread across the top of every section ---- */
+const INK={laqta:'#2a1503',dahoom:'#ffc163',nabra:'#a9c3d1',ping:'#ff8bd0'};
+const bands=$$('canvas[data-k]').map(c=>({c,k:c.dataset.k,on:false,x:0,y:0,a:0}));
+function drawBand(b,now){
+  const [g,W,H]=fit(b.c),t=still?2.4:now/1000,n=Math.max(3,W/190),mid=H*.56,all=b.k==='all';
+  const wt=all?{laqta:.5,dahoom:0,nabra:.6,ping:0}:{[b.k]:1};
+  let ink=INK[b.k];
+  if(all){ink=g.createLinearGradient(W,0,0,0);[...KEYS].forEach((k,i)=>ink.addColorStop(i/3,`rgb(${RGB[k]})`))}
+  const o=b.c.getBoundingClientRect(),near=!still&&mouse.on&&mouse.y>o.top-20&&mouse.y<o.top+H*1.9;
+  b.a+=((near?1:0)-b.a)*.08;
+  if(near){b.x+=(mouse.x-o.left-b.x)*.16;b.y+=(Math.max(-H*.42,Math.min(H*.36,mouse.y-o.top-mid))-b.y)*.16}
+  for(let j=4;j>=0;j--){
+    g.beginPath();
+    for(let i=0,N=Math.ceil(W/4);i<=N;i++){const x=i/N,q=(x*W-b.x)/110,h=b.a*Math.exp(-q*q),y=mid-sum(wt,x,t-j*.1,n)*H*.26*(1+j*.12)*(1-h*.8)+b.y*h*(1-j*.16);i?g.lineTo(x*W,y):g.moveTo(x*W,y)}
+    g.globalAlpha=j?.34-j*.06:1;g.lineWidth=j?1.2:5;g.strokeStyle=ink;g.stroke();
+  }
+  g.globalAlpha=1;
+}
+let heroOn=true;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.target===hero)heroOn=e.isIntersecting;
+  else{const b=bands.find(b=>b.c===e.target);b.on=e.isIntersecting;if(still&&b.on)drawBand(b,0)}
+}));
+[hero,...bands.map(b=>b.c)].forEach(c=>seen.observe(c));
+
+function frame(now){
+  if(heroOn)drawName(now);
+  bands.forEach(b=>b.on&&drawBand(b,now));
+  if(!still)requestAnimationFrame(frame);
+}
+const resized=new ResizeObserver(()=>{measure();if(still){drawName(0);bands.forEach(b=>drawBand(b,0))}});
+document.fonts.load('700 100px "Reem Kufi"','عبدـ').catch(()=>{}).then(()=>{
+  born=performance.now();measure();resized.observe(hero);requestAnimationFrame(frame);
+});
+
+/* ---- mouse only: light, magnetic buttons, leaning screenshots ---- */
+if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const glow=$('.glow'),at={x:innerWidth/2,y:innerHeight/2};
+  const LIGHT={laqta:['#fff2c4',.42],dahoom:['#ff7fa6',.34],nabra:['#8fb9cf',.26],ping:['#b79bff',.34],contact:['#b095ff',.16],path:['#ff7fa6',.13],about:['#e2ae4a',.13]};
+  const light=()=>{
+    const s=document.elementFromPoint(mouse.x,mouse.y)?.closest('section,article,header,footer');
+    const [c,o]=LIGHT[s?.id]||[`rgb(${RGB[pick]})`,.17];
+    glow.style.backgroundColor=c;glow.style.opacity=mouse.on?o:0;
+  };
+  addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{mouse.on=false;glow.style.opacity=0});
+  setInterval(()=>mouse.on&&light(),120);
+  const follow=()=>{
+    if(mouse.on){at.x+=(mouse.x-at.x)*.13;at.y+=(mouse.y-at.y)*.13;glow.style.transform=`translate(${at.x}px,${at.y}px)`}
+    requestAnimationFrame(follow);
+  };
+  follow();
+
+  $$('.links a,.go,nav a,.shapes button').forEach(b=>{
+    b.classList.add('pull');
+    b.addEventListener('pointermove',e=>{
+      const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');
+      b.style.translate=`${(x-r.width/2)*.18}px ${(y-r.height/2)*.22}px`;
+    });
+    b.addEventListener('pointerleave',()=>b.style.translate='');
+  });
+  $$('.stage').forEach(s=>{
+    const p=$('.shot',s),set=(k,v)=>p.style.setProperty(k,v);
+    s.onpointermove=e=>{
+      const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      set('--ry',(x-.5)*12+'deg');set('--rx',(.5-y)*9+'deg');set('--mx',x*100+'%');set('--my',y*100+'%');
+      set('--dx',(x-.5)*34+'px');set('--dy',(y-.5)*26+'px');
+    };
+    s.onpointerleave=()=>['--ry','--rx','--dx','--dy'].forEach(k=>p.style.removeProperty(k));
+  });
+}
+}
+</script>
+</body>
+</html>
