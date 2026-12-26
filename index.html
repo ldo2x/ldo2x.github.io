@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Beiruti:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lalezar&family=Marhey:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Beiruti:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lalezar&family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@700&display=swap">
 <style>
 :root{
   color-scheme:dark;
@@ -24,13 +24,13 @@
   --kufi:"Reem Kufi","Noto Kufi Arabic",Tahoma,sans-serif;
   --gut:max(5vw,18px);
 }
-*{box-sizing:border-box;min-width:0}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--base);color:var(--pearl);font:300 16px/1.85 Alexandria,Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
 h2,h3{font-weight:600;line-height:1.3}
 /* every project is set in its own typeface: --f its name, --t its text */
-.f-laqta{--f:Marhey;--w:500;--z:1;--t:"Readex Pro";--tw:300;--tz:16.5px}
+.f-laqta{--f:Beiruti;--w:700;--z:1.16;--t:Beiruti;--tw:400;--tz:20px}
 .f-dahoom{--f:Lalezar;--w:400;--z:1.14;--t:"IBM Plex Sans Arabic";--tw:400;--tz:17px}
 .f-nabra{--f:Beiruti;--w:600;--z:1.16;--t:Beiruti;--tw:400;--tz:20px}
 .f-ping{--f:"Readex Pro";--w:700;--z:.9;--t:"Readex Pro";--tw:300;--tz:16.5px}
@@ -53,7 +53,7 @@ h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
 .intro{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;padding-bottom:clamp(28px,5vh,56px)}
 .intro p{font-size:clamp(18px,1.9vw,26px);line-height:1.7;max-width:24em;text-wrap:balance}
 .shapes{display:flex;gap:6px;border-bottom:1px solid #ffffff2e}
-.shapes button{position:relative;min-height:52px;padding:0 16px;border:0;background:none;color:var(--rose);font:var(--w) calc(20px*var(--z))/1.3 var(--f),Tahoma,sans-serif;cursor:pointer;transition:color .3s}
+.shapes button{position:relative;display:flex;align-items:center;gap:10px;min-height:60px;padding:0 16px;border:0;background:none;color:var(--rose);font:var(--w) calc(20px*var(--z))/1.3 var(--f),Tahoma,sans-serif;cursor:pointer;transition:color .3s}
 .shapes button::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--c);transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .shapes button:hover,.shapes [aria-pressed=true]{color:var(--pearl)}
 .shapes [aria-pressed=true]::after{transform:none}
@@ -79,25 +79,38 @@ h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
 .project li::before{content:"";position:absolute;inset-inline-start:0;top:.82em;width:14px;height:3px;border-radius:2px;background:var(--mark)}
 .made{font-size:.92em;opacity:.88;margin-bottom:26px}
 .links{display:flex;flex-wrap:wrap;gap:12px}
-.links a{display:inline-grid;place-items:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:600;border:2px solid var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;font-weight:600;border:2px solid var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .links a:hover{transform:translateY(-3px)}
 .links a:first-child{background:var(--fg);color:var(--bg)}
+.i{width:1.15em;height:1.15em;fill:currentColor;flex:none}
+.ico{flex:none;aspect-ratio:1;object-fit:contain}
+.shapes .ico{width:30px;height:30px;transition:transform .5s cubic-bezier(.3,1.5,.4,1)}
+.shapes button:hover .ico,.shapes [aria-pressed=true] .ico{transform:translateY(-3px) scale(1.12)}
+.project h3{display:flex;align-items:center;gap:.22em}
+.project h3 .ico{width:1.02em;height:1.02em}
+.project h3 .logo{display:block;height:auto}
+#laqta h3{margin-bottom:22px}#laqta .logo{width:min(100%,460px);margin-inline-start:-8px}
+#nabra h3{margin-bottom:26px}#nabra .logo{width:min(62%,250px)}
+.lock path{transition:transform .7s cubic-bezier(.3,1.35,.4,1)}
+.lock .dot{transition-duration:.5s}
+#laqta,#nabra{word-spacing:.14em}
 .stage{perspective:1600px}
 .shot{position:relative;margin-inline-end:-3vw;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .shot img{width:100%;height:auto;border-radius:18px;box-shadow:0 40px 70px -24px #0009,0 0 0 1px #ffffff26}
 .shot img+img{position:absolute;width:52%;bottom:-9%;inset-inline-start:-1.5%;border-radius:12px}
-#laqta{--bg:#dba53b;--fg:#2a1503;--mark:#2a1503}
+#laqta{--bg:#ffc53d;--fg:#101214;--mark:#101214}
 #dahoom{--bg:#b3124b;--fg:#fff1ee;--mark:#ffc163}
 #nabra{--bg:#22313b;--fg:#e9eff2;--mark:#a9c3d1}
 #ping{--bg:#452a86;--fg:#f5efff;--mark:#ff8bd0}
 
 /* ---- timeline ---- */
 .path{position:relative;z-index:1;background:var(--base);border-radius:36px 36px 0 0;margin-top:-36px;padding:clamp(72px,10vw,140px) var(--gut);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(36px,6vw,96px)}
-.path ol{position:relative;display:grid;gap:0}
+.path ol{position:relative;margin-inline-start:13px;display:grid;gap:0}
 .path ol::before,.path ol::after{content:"";position:absolute;inset-inline-start:7px;top:14px;bottom:0;width:4px;border-radius:2px;background:#ffffff1f}
-.path ol::after{background:linear-gradient(#f3edea,#b095ff 25%,#ff4f86 50%,#e2ae4a 75%,#a9c3d1);transform-origin:top}
-.path li{position:relative;z-index:1;display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:0 0 44px;padding-inline-start:48px}
-.path li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--base);border:4px solid var(--c)}
+.path ol::after{background:linear-gradient(#f3edea,#b095ff 25%,#ff4f86 50%,#ffc53d 75%,#a9c3d1);transform-origin:top}
+.path li{position:relative;z-index:1;display:grid;grid-template-columns:13em minmax(0,1fr);gap:8px 32px;padding:0 0 44px;padding-inline-start:56px}
+.path li .ico{position:absolute;inset-inline-start:-13px;top:-2px;width:44px;height:44px;transition:transform .5s cubic-bezier(.3,1.5,.4,1)}
+.path li:not([class])::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--base);border:4px solid var(--c)}
 .path time{color:var(--rose)}
 .path li b{font:var(--w,600) calc(30px*var(--z,1))/1.4 var(--f,Alexandria),Tahoma,sans-serif;display:block}
 .path li:last-child{padding-bottom:0}
@@ -106,7 +119,7 @@ h1 span{position:relative;z-index:1;white-space:nowrap;will-change:transform}
 footer{position:relative;background:var(--base-deep);padding:clamp(130px,16vw,200px) var(--gut) 40px;overflow:clip}
 footer canvas{position:absolute;inset:0 0 auto;width:100%;height:150px}
 footer h2{font-size:clamp(28px,4.2vw,62px);max-width:14em;text-wrap:balance}
-footer .go{display:inline-grid;place-items:center;margin:32px 0 clamp(56px,8vw,110px);min-height:60px;padding:0 32px;border-radius:16px;background:var(--gold);color:#2a1503;font-weight:500;font-size:18px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+footer .go{display:inline-flex;align-items:center;gap:12px;margin:32px 0 clamp(56px,8vw,110px);min-height:60px;padding:0 32px;border-radius:16px;background:var(--gold);color:#2a1503;font-weight:500;font-size:18px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 footer .go:hover{transform:translateY(-3px)}
 footer small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:15px;color:var(--rose);border-top:1px solid #ffffff24;padding-top:20px}
 
@@ -115,7 +128,7 @@ footer small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .pull{transition:translate .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
 .links a,footer .go{position:relative;overflow:hidden}
 .links a::after,footer .go::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(90px at var(--mx,50%) var(--my,50%),#ffffff70,#fff0)}
-#laqta .links a:last-child::after{background:radial-gradient(90px at var(--mx,50%) var(--my,50%),#2a150340,#2a150300)}
+#laqta .links a:last-child::after{background:radial-gradient(90px at var(--mx,50%) var(--my,50%),#10121440,#10121400)}
 .shot::after{content:"";position:absolute;inset:0;border-radius:18px;opacity:0;transition:opacity .4s;background:radial-gradient(420px at var(--mx,50%) var(--my,50%),#ffffff38,#fff0);pointer-events:none}
 .shot img+img{transition:translate .5s cubic-bezier(.2,.8,.2,1);translate:var(--dx,0) var(--dy,0)}
 .project li{transition:padding .35s cubic-bezier(.2,.8,.2,1)}
@@ -134,7 +147,10 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   .facts div:hover dt{color:var(--gold)}
   .facts div:hover dd{translate:-8px 0}
   .path ol:hover li:not(:hover){opacity:.45}
-  .path li:hover::before{background:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 28%,transparent)}
+  .path li:hover .ico{transform:scale(1.14)}
+  #laqta h3:hover .lock path{transform:translate(calc(var(--x,0)*12),calc(var(--y,0)*12))}
+  #laqta h3:hover .lock .dot{transform:scale(.55)}
+  .path li:not([class]):hover::before{background:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 28%,transparent)}
   .path li:hover b{color:var(--c);translate:-8px 0}
   nav a:hover{background-size:100% 2px}
 }
@@ -149,13 +165,13 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   .stage{order:-1}
   .shot{margin:0}
   .shapes{justify-content:space-between}
-  .shapes button{padding:0 8px}
+  .shapes button{padding:8px 6px;flex-direction:column;gap:6px;flex:1;white-space:nowrap}
   h1{min-height:44svh;font-size:12.4vw}
 }
 @media(max-width:560px){
   nav b{display:none}
   nav div{width:100%;justify-content:space-between}
-  .path li{grid-template-columns:minmax(0,1fr);padding-inline-start:40px}
+  .path li{grid-template-columns:minmax(0,1fr);padding-inline-start:50px}
 }
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
@@ -169,6 +185,11 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-git" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M12.5 12.5 4 4m0 7V4h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M12 3.2v9.6L4 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
 
 <div class="glow" aria-hidden="true"></div>
 <header class="hero" id="top">
@@ -181,10 +202,10 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   <div class="intro">
     <p>أبرمج ألعاب وأدوات تنحلّ فيها مشكلة أعرفها بنفسي، من أول فكرة لين تصير برنامج يتحمّل ويتحدّث لحاله.</p>
     <div class="shapes" role="group" aria-label="شكل الخيط حسب المشروع">
-      <button class="f-laqta" id="s-laqta" data-k="laqta" style="--c:#e2ae4a" aria-pressed="true">لقطة</button>
-      <button class="f-dahoom" id="s-dahoom" data-k="dahoom" style="--c:#ff4f86" aria-pressed="false">دحوم</button>
-      <button class="f-nabra" id="s-nabra" data-k="nabra" style="--c:#a9c3d1" aria-pressed="false">نبرة</button>
-      <button class="f-ping" id="s-ping" data-k="ping" style="--c:#b095ff" aria-pressed="false"><bdi>2X Ping</bdi></button>
+      <button class="f-laqta" id="s-laqta" data-k="laqta" style="--c:#ffc53d" aria-pressed="true"><img class="ico" src="img/laqta-icon.svg" width="30" height="30" alt="">لقطة</button>
+      <button class="f-dahoom" id="s-dahoom" data-k="dahoom" style="--c:#ff4f86" aria-pressed="false"><img class="ico" src="img/dahoom-icon.webp" width="30" height="30" alt="">دحوم</button>
+      <button class="f-nabra" id="s-nabra" data-k="nabra" style="--c:#a9c3d1" aria-pressed="false"><img class="ico" src="img/nabra-icon.svg" width="30" height="30" alt="">نبرة</button>
+      <button class="f-ping" id="s-ping" data-k="ping" style="--c:#b095ff" aria-pressed="false"><img class="ico" src="img/2xping-icon.webp" width="30" height="30" alt=""><bdi>2X Ping</bdi></button>
     </div>
   </div>
 </header>
@@ -208,27 +229,27 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
 <article class="project f-laqta" id="laqta">
   <canvas data-k="laqta" aria-hidden="true"></canvas>
   <div>
-    <h3>لقطة</h3>
+    <h3><svg class="logo" viewBox="-14 -14 817 254" role="img" aria-label="لقطة" fill="currentColor"><g class="lock" transform="translate(682.9 106)"><path style="--x:1px;--y:-1px" d="M13 -66V-106H52C81.8 -106 106 -81.8 106 -52V-13H66V-46C66 -57 57 -66 46 -66H13Z"/><path style="--x:-1px;--y:1px" d="M-66 13V46C-66 57 -57 66 -46 66H-13V106H-52C-81.8 106 -106 81.8 -106 52V13Z"/><path style="--x:1px;--y:1px" d="M13 66H46C57 66 66 57 66 46V13H106V52C106 81.8 81.8 106 52 106H13Z"/><path style="--x:-1px;--y:-1px" d="M-52 -106H-13V-66H-46C-57 -66 -66 -57 -66 -46V-13H-106V-52C-106 -81.8 -81.8 -106 -52 -106Z"/><path class="dot" d="M-36 0a36 36 0 1 0 72 0a36 36 0 1 0 -72 0Z"/></g><path transform="translate(-13.00 197.16) scale(0.2889)" d="M149 -448Q127 -448 114 -463Q101 -478 101 -501V-508Q101 -531 114 -546Q127 -561 149 -561Q171 -561 185 -546Q199 -531 199 -508V-501Q198 -478 184.5 -463Q171 -448 149 -448ZM270 -448Q248 -448 235 -463Q222 -478 222 -501V-508Q222 -531 235 -546Q248 -561 270 -561Q292 -561 306 -546Q320 -531 320 -508V-501Q319 -478 305.5 -463Q292 -448 270 -448ZM467 -105V0H453Q411 0 379.5 -11.5Q348 -23 325 -41Q302 -19 271.5 -8Q241 3 210 3Q172 3 133.5 -14.5Q95 -32 70 -70.5Q45 -109 45 -171V-226Q45 -288 70 -326.5Q95 -365 133.5 -382.5Q172 -400 210 -400Q249 -400 287 -382.5Q325 -365 350 -326.5Q375 -288 375 -226V-180Q375 -146 394 -125.5Q413 -105 461 -105ZM264 -173V-223Q264 -251 255.5 -266.5Q247 -282 235 -288.5Q223 -295 210 -295Q198 -295 185.5 -288.5Q173 -282 165 -267Q157 -252 157 -223V-173Q157 -145 165 -129.5Q173 -114 185.5 -108Q198 -102 211 -102Q223 -102 235 -108Q247 -114 255.5 -129.5Q264 -145 264 -173ZM1157 -105V0H1144Q1101 0 1067.5 -12.5Q1034 -25 1010 -48Q988 -25 954.5 -12.5Q921 0 879 0H658V37Q658 64 641.5 82Q625 100 601 100Q578 100 562 82Q546 64 546 37V0H455V-105H546V-568Q546 -595 562 -613Q578 -631 601 -631Q625 -631 641.5 -613Q658 -595 658 -568V-379Q673 -386 692 -390Q711 -394 732 -394H879Q941 -394 982.5 -369.5Q1024 -345 1045.5 -304.5Q1067 -264 1067 -215V-179Q1067 -146 1085.5 -125.5Q1104 -105 1153 -105ZM658 -105H878Q905 -105 922 -114.5Q939 -124 947 -141Q955 -158 955 -180V-213Q955 -236 947 -253Q939 -270 922 -279.5Q905 -289 878 -289H735Q709 -289 691.5 -279.5Q674 -270 666 -253Q658 -236 658 -213ZM1337 -448Q1315 -448 1302 -463Q1289 -478 1289 -501V-508Q1289 -531 1302 -546Q1315 -561 1337 -561Q1358 -561 1372 -546Q1386 -531 1386 -508V-501Q1386 -478 1372 -463Q1358 -448 1337 -448ZM1458 -448Q1436 -448 1423 -463Q1410 -478 1409 -501V-508Q1410 -531 1423 -546Q1436 -561 1458 -561Q1479 -561 1493 -546Q1507 -531 1507 -508V-501Q1507 -478 1493 -463Q1479 -448 1458 -448ZM1145 0V-105H1271Q1260 -121 1250.5 -140.5Q1241 -160 1235.5 -182.5Q1230 -205 1230 -229Q1230 -275 1246 -307Q1262 -339 1287 -359.5Q1312 -380 1341.5 -390Q1371 -400 1398 -400Q1426 -400 1455 -390Q1484 -380 1509.5 -359.5Q1535 -339 1550.5 -307Q1566 -275 1566 -229Q1567 -205 1561 -182.5Q1555 -160 1546 -140.5Q1537 -121 1525 -105H1651V0H1481Q1446 0 1428.5 -5.5Q1411 -11 1398 -21Q1386 -11 1368 -5.5Q1350 0 1315 0ZM1398 -124Q1413 -127 1425.5 -141Q1438 -155 1445 -176Q1452 -197 1452 -221Q1452 -248 1444 -264Q1436 -280 1423.5 -287.5Q1411 -295 1398 -295Q1386 -295 1373 -287.5Q1360 -280 1352 -264Q1344 -248 1344 -221Q1344 -197 1351.5 -176Q1359 -155 1371.5 -141Q1384 -127 1398 -124ZM1639 0V-105H1643Q1692 -105 1711 -125.5Q1730 -146 1730 -180V-568Q1730 -595 1746.5 -613Q1763 -631 1786 -631Q1809 -631 1825 -613Q1841 -595 1841 -568V-179Q1841 -130 1820 -89.5Q1799 -49 1757 -24.5Q1715 0 1652 0Z"/></svg></h3>
     <p class="what">مسجّل لقطات الألعاب لويندوز. صار شي يستاهل؟ زر واحد يحفظ آخر الدقائق.</p>
     <ul>
       <li>المايك وديسكورد وصوت اللعبة، كل واحد في مسار لحاله</li>
       <li>أمر صوتي يحفظ اللقطة، والاستماع على جهازك بس</li>
       <li>قص وترتيب ومشاركة لديسكورد من نفس البرنامج</li>
-      <li>٤٧ إصدار بين ٢٥ نوفمبر و٢١ ديسمبر ٢٠٢٦</li>
+      <li>٤٨ إصدار بين ٢٥ نوفمبر و٢٣ ديسمبر ٢٠٢٦</li>
     </ul>
     <p class="made">مبني بـ Rust وTauri. مجاني وبدون إعلانات.</p>
-    <div class="links"><a href="https://ldo2x.github.io/laqta/">افتح موقع لقطة</a><a href="https://github.com/ldo2x/laqta">قيتهب</a></div>
+    <div class="links"><a href="https://ldo2x.github.io/laqta/">افتح موقع لقطة<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ldo2x/laqta"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>قيتهب</a></div>
   </div>
   <div class="stage"><div class="shot">
-    <img src="img/laqta.webp" width="1500" height="938" alt="الشاشة الرئيسية في لقطة: آخر لقطة محفوظة وتحتها شريط اللقطات">
-    <img src="img/laqta-edit.webp" width="1500" height="938" alt="شاشة القص في لقطة، وكل صوت في مسار">
+    <img src="img/laqta.webp" width="1500" height="938" alt="الشاشة الرئيسية في لقطة: آخر مقطع محفوظ يملا النافذة">
+    <img src="img/laqta-edit.webp" width="1500" height="938" alt="شاشة التعديل في لقطة: الصورة وكل صوت في مسار">
   </div></div>
 </article>
 
 <article class="project f-dahoom" id="dahoom">
   <canvas data-k="dahoom" aria-hidden="true"></canvas>
   <div>
-    <h3>دحوم</h3>
+    <h3><img class="ico" src="img/dahoom-icon.webp" width="256" height="256" alt=""><span>دحوم</span></h3>
     <p class="what">ألعاب الجمعة والسوالف. الشاشة على التلفزيون، والتحكم بيد كل واحد من جواله.</p>
     <ul>
       <li>خمس ألعاب: ألف نقطة، خلية الحروف، هوامير، ما أصدقك، ارسم وخمّن</li>
@@ -236,7 +257,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
       <li>الجوالات تتصل بالشاشة مباشرة، بدون سيرفر خاص</li>
     </ul>
     <p class="made">مبني بـ JavaScript وWebRTC. يشتغل من المتصفح.</p>
-    <div class="links"><a href="https://ldo2x.github.io/dahoom/">العب دحوم</a><a href="https://github.com/ldo2x/dahoom">قيتهب</a></div>
+    <div class="links"><a href="https://ldo2x.github.io/dahoom/">العب دحوم<svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a><a href="https://github.com/ldo2x/dahoom"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>قيتهب</a></div>
   </div>
   <div class="stage"><div class="shot"><img src="img/dahoom.webp" width="1440" height="900" alt="شاشة البداية في دحوم مع بطاقات اللعب"></div></div>
 </article>
@@ -244,23 +265,23 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
 <article class="project f-nabra" id="nabra">
   <canvas data-k="nabra" aria-hidden="true"></canvas>
   <div>
-    <h3>نبرة</h3>
+    <h3><img class="logo" src="img/nabra-logo.svg" width="1042" height="737" alt="نبرة"></h3>
     <p class="what">يحسّن صوت مايكك وهو شغّال: يشيل الضجة وصوت الكيبورد ويوضّح كلامك.</p>
     <ul>
       <li>يطلع لك مايك اسمه «نبرة» تختاره في ديسكورد وغيره</li>
-      <li>قوالب جاهزة للصوت، منها طبيعي وبودكاست وفخم</li>
+      <li>قوالب جاهزة للصوت، منها طبيعي وهادي وفخم</li>
       <li>المعالجة على جهازك، وصوتك ما ينرسل لأي مكان</li>
     </ul>
     <p class="made">برنامج ويندوز، نسخة تجريبية.</p>
-    <div class="links"><a href="https://ldo2x.github.io/nabra/">افتح موقع نبرة</a><a href="https://github.com/ldo2x/nabra">قيتهب</a></div>
+    <div class="links"><a href="https://ldo2x.github.io/nabra/">افتح موقع نبرة<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ldo2x/nabra"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>قيتهب</a></div>
   </div>
-  <div class="stage"><div class="shot"><img src="img/nabra.webp" width="1500" height="919" alt="نافذة نبرة: قوة العزل ومستوى المايك وتقريب الصوت"></div></div>
+  <div class="stage"><div class="shot"><img src="img/nabra.webp" width="1500" height="919" alt="نافذة نبرة: القوالب ومنزلقات العزل وتقريب الصوت، والشعار في الوسط"></div></div>
 </article>
 
 <article class="project f-ping" id="ping">
   <canvas data-k="ping" aria-hidden="true"></canvas>
   <div>
-    <h3><bdi>2X Ping</bdi></h3>
+    <h3><img class="ico" src="img/2xping-icon.webp" width="256" height="256" alt=""><bdi>2X Ping</bdi></h3>
     <p class="what">يقيس بنقك في ديدلوك لكل المناطق، ويثبّت البحث على المنطقة اللي تختارها.</p>
     <ul>
       <li>بنق كل منطقة في ثانيتين ثلاث، مع وقت الانتظار وعدد اللاعبين</li>
@@ -268,7 +289,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
       <li>وإنت داخل المباراة، يوضّح لك على أي منطقة تلعب</li>
     </ul>
     <p class="made">مبني بـ <bdi>C#</bdi>. مفتوح المصدر، نسخة تجريبية بالعربي والإنجليزي.</p>
-    <div class="links"><a href="https://ldo2x.github.io/2XPing/ar/">افتح موقع البرنامج</a><a href="https://github.com/ldo2x/2XPing">قيتهب</a></div>
+    <div class="links"><a href="https://ldo2x.github.io/2XPing/ar/">افتح موقع البرنامج<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ldo2x/2XPing"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>قيتهب</a></div>
   </div>
   <div class="stage"><div class="shot"><img src="img/2xping.webp" width="1240" height="760" alt="شاشة 2X Ping: اختيار المنطقة مع بنق كل وحدة"></div></div>
 </article>
@@ -277,10 +298,10 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
   <h2>المسيرة</h2>
   <ol>
     <li style="--c:#f3edea"><time datetime="2025-09">سبتمبر ٢٠٢٥</time><div><b>البداية</b>فتحت حسابي في قيتهب وبديت أتعلم تطوير الويب.</div></li>
-    <li class="f-ping" style="--c:#b095ff"><time datetime="2026-10-10">١٠ أكتوبر ٢٠٢٦</time><div><b><bdi>2X Ping</bdi></b>أول برنامج ويندوز أنشره.</div></li>
-    <li class="f-dahoom" style="--c:#ff4f86"><time datetime="2026-10-16">١٦ أكتوبر ٢٠٢٦</time><div><b>دحوم</b>ألعاب جماعية من المتصفح، والجوال يد تحكم.</div></li>
-    <li class="f-laqta" style="--c:#e2ae4a"><time datetime="2026-11-25">٢٥ نوفمبر ٢٠٢٦</time><div><b>لقطة</b>أول إصدار، ووصل للإصدار <bdi>0.32</bdi> قبل نهاية ديسمبر.</div></li>
-    <li class="f-nabra" style="--c:#a9c3d1"><time datetime="2026-12-03">٣ ديسمبر ٢٠٢٦</time><div><b>نبرة</b>أول نسخة تجريبية.</div></li>
+    <li class="f-ping" style="--c:#b095ff"><img class="ico" src="img/2xping-icon.webp" width="44" height="44" alt=""><time datetime="2026-10-10">١٠ أكتوبر ٢٠٢٦</time><div><b><bdi>2X Ping</bdi></b>أول برنامج ويندوز أنشره.</div></li>
+    <li class="f-dahoom" style="--c:#ff4f86"><img class="ico" src="img/dahoom-icon.webp" width="44" height="44" alt=""><time datetime="2026-10-16">١٦ أكتوبر ٢٠٢٦</time><div><b>دحوم</b>ألعاب جماعية من المتصفح، والجوال يد تحكم.</div></li>
+    <li class="f-laqta" style="--c:#ffc53d"><img class="ico" src="img/laqta-icon.svg" width="44" height="44" alt=""><time datetime="2026-11-25">٢٥ نوفمبر ٢٠٢٦</time><div><b>لقطة</b>أول إصدار، ووصل للإصدار <bdi>0.33</bdi> قبل نهاية ديسمبر.</div></li>
+    <li class="f-nabra" style="--c:#a9c3d1"><img class="ico" src="img/nabra-icon.svg" width="44" height="44" alt=""><time datetime="2026-12-03">٣ ديسمبر ٢٠٢٦</time><div><b>نبرة</b>أول نسخة تجريبية.</div></li>
   </ol>
 </section>
 </main>
@@ -288,7 +309,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
 <footer id="contact">
   <canvas data-k="all" aria-hidden="true"></canvas>
   <h2>عندك فكرة أو ملاحظة على مشروع؟ كلمني.</h2>
-  <a class="go" href="https://github.com/ldo2x">حسابي في قيتهب</a>
+  <a class="go" href="https://github.com/ldo2x"><svg class="i" aria-hidden="true"><use href="#i-git"/></svg>حسابي في قيتهب</a>
   <small><span>عبدالرحمن، السعودية</span><bdi>github.com/ldo2x</bdi></small>
 </footer>
 
@@ -297,7 +318,7 @@ nav a{background:linear-gradient(var(--gold),var(--gold)) 100% 88%/0 2px no-repe
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEYS=['laqta','dahoom','nabra','ping'];
-const RGB={laqta:[226,174,74],dahoom:[255,79,134],nabra:[169,195,209],ping:[176,149,255]};
+const RGB={laqta:[255,197,61],dahoom:[255,79,134],nabra:[169,195,209],ping:[176,149,255]};
 const TAU=Math.PI*2, tri=v=>1-4*Math.abs((((v%1)+1)%1)-.5);
 
 /* each project's own signal; x runs 0..1 along the thread, n = how many waves fit */
@@ -389,7 +410,7 @@ $('.hero').addEventListener('pointermove',e=>{
 });
 
 /* ---- the same thread across the top of every section ---- */
-const INK={laqta:'#2a1503',dahoom:'#ffc163',nabra:'#a9c3d1',ping:'#ff8bd0'};
+const INK={laqta:'#101214',dahoom:'#ffc163',nabra:'#a9c3d1',ping:'#ff8bd0'};
 const bands=$$('canvas[data-k]').map(c=>({c,k:c.dataset.k,on:false,x:0,y:0,a:0}));
 function drawBand(b,now){
   const [g,W,H]=fit(b.c),t=still?2.4:now/1000,n=Math.max(3,W/190),mid=H*.56,all=b.k==='all';
@@ -426,7 +447,7 @@ document.fonts.load('700 100px "Reem Kufi"','عبدـ').catch(()=>{}).then(()=>{
 /* ---- mouse only: light, magnetic buttons, leaning screenshots ---- */
 if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   const glow=$('.glow'),at={x:innerWidth/2,y:innerHeight/2};
-  const LIGHT={laqta:['#fff2c4',.42],dahoom:['#ff7fa6',.34],nabra:['#8fb9cf',.26],ping:['#b79bff',.34],contact:['#b095ff',.16],path:['#ff7fa6',.13],about:['#e2ae4a',.13]};
+  const LIGHT={laqta:['#fff2c4',.2],dahoom:['#ff7fa6',.34],nabra:['#8fb9cf',.26],ping:['#b79bff',.34],contact:['#b095ff',.16],path:['#ff7fa6',.13],about:['#e2ae4a',.13]};
   const light=()=>{
     const s=document.elementFromPoint(mouse.x,mouse.y)?.closest('section,article,header,footer');
     const [c,o]=LIGHT[s?.id]||[`rgb(${RGB[pick]})`,.17];
